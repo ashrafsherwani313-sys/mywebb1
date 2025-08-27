@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+    
+<head>
+    
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>دن اور تاریخ کا حساب</title>
+    <link href='https://fonts.googleapis.com/css?family=Noto Nastaliq Urdu' rel='stylesheet'>
+<style>
+body {
+    font-family: 'Noto Nastaliq Urdu';font-size: 22px;
+}
+@import url(https://fonts.googleapis.com/earlyaccess/notonaskharabic.css);
+
+p{
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 1.5em;
+  direction: rtl;
+}
+       body { font-family: sans-serif; max-width: 400px; margin: 2em auto; line-height: 1.6; }
+        label, input, button { display: block; margin-bottom: 1em; }
+        input[type="date"] { padding: 0.8em; width: 100%; box-sizing: border-box; }
+        button { padding: 0.5em 1em; cursor: pointer;  }
+        #result { font-weight: bold; margin-top: 1em; }
+       body {
+  background: linear-gradient(to right, #72947b, #ffea74); /* A warm, sunset-like gradient */
+
+    }
+    </style>
+</head>
+<body>
+
+    <p><h1> <center></center>  مکمل دن اور تاریخ  &nbsp&nbsp&nbsp&nbsp&nbsp   &nbsp    &nbspجوڑنے کا طریقہ </h1></p></center> 
+    <label for="startDate">کب سے:</label>
+    <input type="date" id="startDate">
+
+    <label for="endDate">کب تک:</label>
+    <input type="date" id="endDate">
+
+    <button onclick="calculateDays()"> <center><h2>ٹوٹل دن د یکھیں</h2> </center> </button>
+
+    <p id="result"></p>
+
+    <script>
+     
+        function calculateDays() {
+            // Get the date values from the input fields
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const resultParagraph = document.getElementById('result');
+
+            // Check if both dates are selected
+           if (!startDate || !endDate) {
+               resultParagraph.textContent = "دونوں تاریخ کو ڈالیں تاکہ آپکو صحیح نتیجہ مِل سکے ۔ شُکریہ.";
+                return;
+            }
+
+             //Create Date objects from the input values
+            const date1 = new Date(startDate);
+            const date2 = new Date(endDate);
+
+            // Calculate the difference in milliseconds
+            const timeDifference = date2.getTime() - date1.getTime();
+
+            // Convert milliseconds to days
+            const daysDifference = timeDifference / (1000 * 3600 * 24)+1;
+
+            // Display the result
+            if (daysDifference < 0) {
+               resultParagraph.textContent = `ذہن کو حاضر رکھتے ہوئے تاریخ ڈالیں😇.`;
+           } else {
+                resultParagraph.textContent = `ٹوٹل دن ہوئے ہیں= ${Math.round(daysDifference)}`;
+            }
+        }
+    </script>
+    <div>
+        <h2> <center>شیخ حسن شیروانی</center></h2>
+    </div>
+
+</body>
+</html>
